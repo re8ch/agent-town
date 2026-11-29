@@ -1,4 +1,4 @@
-const endpoint = 'https://db-ro.re8ch.com/identity/rest/v1/rpc/public_agent_presence';
+const endpoint = 'https://re8ch-agent-town-presence.realharryscissors.workers.dev/v1/presence';
 const snapshot = 'https://gist.githubusercontent.com/Woomou/ba59b8e8d407837b253f368a864b0b45/raw/agent-town-status.json';
 const fallback = [
   ['centurion-aurora','Aurora','Coordinator'],['centurion-pulsar','Pulsar','Research'],
@@ -47,7 +47,7 @@ function render(agents,live,error,cached=false){
 async function refresh(){
   $('refresh').disabled=true;
   try{
-    const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}',cache:'no-store'});
+    const response=await fetch(endpoint,{cache:'no-store'});
     if(!response.ok) throw new Error(`API ${response.status}`);
     const data=await response.json(); if(!Array.isArray(data)) throw new Error('Unexpected public schema');
     render(data,true);
