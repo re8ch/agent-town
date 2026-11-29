@@ -1,4 +1,5 @@
 const endpoint = 'https://db-ro.re8ch.com/identity/rest/v1/rpc/public_agent_presence';
+const snapshot = 'https://gist.githubusercontent.com/Woomou/ba59b8e8d407837b253f368a864b0b45/raw/agent-town-status.json';
 const fallback = [
   ['centurion-aurora','Aurora','Coordinator'],['centurion-pulsar','Pulsar','Research'],
   ['centurion-quasar','Quasar','Planning'],['centurion-nebula','Nebula','Implementation'],
@@ -25,7 +26,7 @@ const safeLink = value => {
   } catch { return null; }
 };
 
-function render(agents,live,error){
+function render(agents,live,error,cached=false){
   $('agents').innerHTML = agents.map((agent,index)=>{
     const link=safeLink(agent.public_work_url)||safeLink(agent.public_status_url);
     return `<article class="card" style="--glow:${agent.state==='working'?'#176c52':'#263f51'};animation-delay:${index*25}ms">
@@ -36,10 +37,11 @@ function render(agents,live,error){
     </article>`;
   }).join('');
   const active=agents.filter(a=>['idle','working','waiting'].includes(a.state)).length;
-  $('online-count').textContent=live?active:'—'; $('working-count').textContent=live?agents.filter(a=>a.state==='working').length:'—';
-  $('sandbox-count').textContent=live?agents.filter(a=>a.sandbox_state==='running').length:'—'; $('updated-at').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
-  $('system-dot').className=`dot ${live?'live':'failed'}`; $('system-label').textContent=live?'Presence plane live':'Presence plane unavailable';
-  $('system-detail').textContent=live?`${agents.length} public identities received`:error||'Showing safe offline roster';
+  const available=live||cached;
+  $('online-count').textContent=available?active:'—'; $('working-count').textContent=available?agents.filter(a=>a.state==='working').length:'—';
+  $('sandbox-count').textContent=available?agents.filter(a=>a.sandbox_state==='running').length:'—'; $('updated-at').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  $('system-dot').className=`dot ${live?'live':cached?'checking':'failed'}`; $('system-label').textContent=live?'Presence plane live':cached?'Cached presence snapshot':'Presence plane unavailable';
+  $('system-detail').textContent=live?`${agents.length} public identities received`:cached?'GitHub Gist fallback; API remains authority':error||'Showing safe offline roster';
 }
 
 async function refresh(){
@@ -49,7 +51,14 @@ async function refresh(){
     if(!response.ok) throw new Error(`API ${response.status}`);
     const data=await response.json(); if(!Array.isArray(data)) throw new Error('Unexpected public schema');
     render(data,true);
-  }catch(error){ render(fallback,false,error.message); }
+  }catch(error){
+    try {
+      const response=await fetch(snapshot,{cache:'no-store'});
+      if(!response.ok) throw new Error(`Snapshot ${response.status}`);
+      const data=await response.json(); if(!Array.isArray(data)) throw new Error('Unexpected snapshot schema');
+      render(data,false,error.message,true);
+    } catch { render(fallback,false,error.message); }
+  }
   finally{$('refresh').disabled=false;}
 }
 $('refresh').addEventListener('click',refresh); refresh(); setInterval(refresh,30000);
