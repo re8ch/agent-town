@@ -36,6 +36,7 @@ jobs:
               method="POST",
               headers={
                   "Content-Type": "application/json",
+                  "User-Agent": "RE8CH-Agent-Town-Heartbeat/1.0",
                   "X-Agent-Town-Timestamp": timestamp,
                   "X-Agent-Town-Signature": "sha256=" + signature,
               },
