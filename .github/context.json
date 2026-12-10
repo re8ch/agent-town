@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "product": "RE8CH AgentTown",
+  "role": "showcase",
+  "summary": "Public, privacy-bounded presence page for RE8CH's self-hosted agent fleet, running on 8i.",
+  "audience": ["public", "customers"],
+  "surfaces": {"pages": "https://re8ch.github.io/agent-town/", "wiki": false},
+  "related": [
+    {"repo": "8iops/agent-gitops", "relation": "8i product that runs these agents"},
+    {"repo": "8iops/product-prd", "relation": "8i product plan and ledger"},
+    {"repo": "8iops/.github", "relation": "context workflow"}
+  ],
+  "feeds": {"mergedPulls": true}
+}
