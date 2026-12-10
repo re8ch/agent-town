@@ -40,8 +40,12 @@ function render(agents,live,error,cached=false){
   const available=live||cached;
   $('online-count').textContent=available?active:'—'; $('working-count').textContent=available?agents.filter(a=>a.state==='working').length:'—';
   $('sandbox-count').textContent=available?agents.filter(a=>a.sandbox_state==='running').length:'—'; $('updated-at').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
-  $('system-dot').className=`dot ${live?'live':cached?'checking':'failed'}`; $('system-label').textContent=live?'Presence plane live':cached?'Cached presence snapshot':'Presence plane unavailable';
-  $('system-detail').textContent=live?`${agents.length} public identities received`:cached?'GitHub Gist fallback; API remains authority':error||'Showing safe offline roster';
+  const beats=agents.map(a=>Date.parse(a.heartbeat_at)).filter(Number.isFinite);
+  const last=beats.length?new Date(Math.max(...beats)).toISOString():null;
+  const paused=available&&active===0&&(!last||Date.now()-Date.parse(last)>3600000);
+  $('system-dot').className=`dot ${paused?'checking':live?'live':cached?'checking':'failed'}`;
+  $('system-label').textContent=paused?'Fleet paused':live?'Presence plane live':cached?'Cached presence snapshot':'Presence plane unavailable';
+  $('system-detail').textContent=paused?`No agent on shift. Last active ${relative(last)}.`:live?`${agents.length} public identities received`:cached?'GitHub Gist fallback; API remains authority':error||'Showing safe offline roster';
 }
 
 async function refresh(){
