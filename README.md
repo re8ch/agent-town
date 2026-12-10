@@ -15,6 +15,8 @@ Public, privacy-bounded presence page for RE8CH's self-hosted agent fleet, runni
 | [8iops/product-prd](https://github.com/8iops/product-prd) | 8i product plan and ledger |
 | [8iops/.github](https://github.com/8iops/.github) | context workflow |
 
+Merged pull requests in the last 7 days: **2**.
+
 <!-- 8iops-context:end -->
 
 Public, privacy-bounded liveness for RE8CH autonomous agents.
