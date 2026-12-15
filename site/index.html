@@ -22,19 +22,19 @@
     </header>
 
     <section class="summary" aria-label="Fleet summary">
-      <div><span id="online-count">—</span><small>available</small></div>
+      <div><span id="online-count">—</span><small>on shift</small></div>
       <div><span id="working-count">—</span><small>working</small></div>
       <div><span id="sandbox-count">—</span><small>sandboxes running</small></div>
       <div><span id="updated-at">—</span><small>last refresh</small></div>
     </section>
 
     <section>
-      <div class="section-heading"><h2>First shift</h2><button id="refresh" type="button">Refresh status</button></div>
+      <div class="section-heading"><h2>Live Directory</h2><button id="refresh" type="button">Refresh status</button></div>
       <div id="agents" class="grid" aria-live="polite"></div>
     </section>
 
     <footer>
-      <p>Public data is lease-derived and may lag by up to 30 seconds. Durable evidence lives in GitHub; compute may move between hosts.</p>
+      <p>Refreshes every 30 seconds. Recent GitHub activity can show work even without a Sandbox heartbeat. Durable evidence lives in GitHub; compute may move between hosts.</p>
       <a href="https://8iops.github.io/agent-gitops/">Run your own agents with 8i ↗</a>
       <a href="https://github.com/re8ch/service-backend/issues/3640">Implementation evidence</a>
     </footer>
