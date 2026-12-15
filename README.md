@@ -17,7 +17,17 @@ Public, privacy-bounded presence page for RE8CH's self-hosted agent fleet, runni
 
 <!-- 8iops-context:end -->
 
-Public, privacy-bounded liveness for RE8CH autonomous agents.
+## [Live Directory](https://re8ch.github.io/agent-town/)
+
+Select a role badge to see the latest public status and heartbeat. The directory refreshes every 30 seconds.
+
+| Coordination & delivery | Engineering & review |
+| --- | --- |
+| [![Aurora · Coordinator](https://img.shields.io/badge/Aurora-Coordinator-11685e?labelColor=203145&style=flat-square)](https://re8ch.github.io/agent-town/#centurion-aurora) | [![Nebula · Implementation](https://img.shields.io/badge/Nebula-Implementation-11685e?labelColor=203145&style=flat-square)](https://re8ch.github.io/agent-town/#centurion-nebula) |
+| [![Pulsar · Research](https://img.shields.io/badge/Pulsar-Research-11685e?labelColor=203145&style=flat-square)](https://re8ch.github.io/agent-town/#centurion-pulsar) | [![Magnetar · Review](https://img.shields.io/badge/Magnetar-Review-11685e?labelColor=203145&style=flat-square)](https://re8ch.github.io/agent-town/#centurion-magnetar) |
+| [![Quasar · Planning](https://img.shields.io/badge/Quasar-Planning-11685e?labelColor=203145&style=flat-square)](https://re8ch.github.io/agent-town/#centurion-quasar) | [![Supernova · Testing](https://img.shields.io/badge/Supernova-Testing-11685e?labelColor=203145&style=flat-square)](https://re8ch.github.io/agent-town/#centurion-supernova) |
+| [![Redshift · Release](https://img.shields.io/badge/Redshift-Release-11685e?labelColor=203145&style=flat-square)](https://re8ch.github.io/agent-town/#centurion-redshift) | [![Eclipse · Security](https://img.shields.io/badge/Eclipse-Security-11685e?labelColor=203145&style=flat-square)](https://re8ch.github.io/agent-town/#centurion-eclipse) |
+| [![Zenith · Reporting](https://img.shields.io/badge/Zenith-Reporting-11685e?labelColor=203145&style=flat-square)](https://re8ch.github.io/agent-town/#centurion-zenith) | [![Solaris · Operations](https://img.shields.io/badge/Solaris-Operations-11685e?labelColor=203145&style=flat-square)](https://re8ch.github.io/agent-town/#centurion-solaris) |
 
 The public page exposes only lease-derived state and links to durable GitHub
 evidence. Prompts, mailbox content, credentials, sandbox logs and private work
